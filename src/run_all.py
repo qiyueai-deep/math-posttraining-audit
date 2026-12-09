@@ -43,6 +43,21 @@ def stage_algo() -> None:
                    cwd=ROOT, check=True)
 
 
+def stage_pilot() -> None:
+    """真实 Qwen3-0.6B 权重上的 CPU pilot(缩减协议, 需要 torch 全套依赖)。"""
+    from src.model import check_deps
+    state = check_deps(raise_on_missing=False)
+    missing = [k for k, v in state.items() if not v]
+    if missing:
+        raise SystemExit(
+            "pilot 依赖缺失: " + ", ".join(missing)
+            + "\n请执行: pip install -r requirements.txt"
+            + "\n或改用 run_model_pycharm.py, 它会自动挑一个已装好依赖的解释器"
+            + "\n(可用环境变量 MATH_PYTHON / MATH_PYTHON_DEPS 指定解释器与依赖目录)"
+            + "\n在此之前, reports/research_report.md 中所有模型指标保持 pending_model_run。")
+    _run("src.model.pilot", "--config", "configs/model_pilot.yaml")
+
+
 def _dpo_config(group: str) -> str:
     c = load_config(ROOT / "configs" / "dpo.yaml")
     c["train_file"] = f"data/preferences_{group}.jsonl"

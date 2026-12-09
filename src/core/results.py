@@ -500,3 +500,85 @@ def sha256_of_dir_files(root: str | Path, patterns: tuple[str, ...]) -> str:
             h.update(p.name.encode())
             h.update(p.read_bytes())
     return h.hexdigest()
+
+
+LEGACY_DIR_NAME = "math-posttraining-project"
+LEGACY_OVERLAY_FILE = "data/legacy_audit_snapshot.json"
+
+
+def resolve_legacy_root(root: str | Path, explicit: str | Path | None = None) -> Path:
+    """定位旧项目目录: 显式参数 > 环境变量 MATH_LEGACY_ROOT > 同级目录。
+
+    都不存在时返回同级目录(保持原行为), 由 legacy_snapshot_status 判定能否复算。
+    """
+    import os
+
+    root = Path(root)
+    sibling = root.parent / LEGACY_DIR_NAME
+    cands: list[Path] = []
+    if explicit:
+        cands.append(Path(explicit))
+    env = os.environ.get("MATH_LEGACY_ROOT")
+    if env:
+        cands.append(Path(env))
+    cands.append(sibling)
+    for c in cands:
+        if c.is_dir():
+            return c
+    return sibling
+
+
+def legacy_snapshot_status(legacy_root: str | Path, root: str | Path) -> dict:
+    """按 reports/original_project_snapshot.sha256 判断旧项目是否处于原始状态。
+
+    只有全部 134 个文件逐一哈希相等, 才允许从真实文件复算旧项目派生的数字。
+    """
+    root = Path(root)
+    legacy = Path(legacy_root)
+    snap = root / "reports" / "original_project_snapshot.sha256"
+    if not snap.is_file():
+        return {"ok": False, "reason": "snapshot_missing", "root": str(legacy),
+                "n_entries": 0, "n_missing": 0, "n_changed": 0}
+    if not legacy.is_dir():
+        return {"ok": False, "reason": "legacy_root_missing", "root": str(legacy),
+                "n_entries": 0, "n_missing": 0, "n_changed": 0}
+    n = miss = chg = 0
+    for line in snap.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        want, rel = line.split(None, 1)
+        rel = rel.strip().lstrip("*")
+        n += 1
+        try:
+            got = hashlib.sha256((legacy / rel).read_bytes()).hexdigest()
+        except OSError:
+            miss += 1
+            continue
+        if got != want:
+            chg += 1
+    ok = n > 0 and miss == 0 and chg == 0
+    return {"ok": ok, "reason": "verified" if ok else "mismatch", "root": str(legacy),
+            "n_entries": n, "n_missing": miss, "n_changed": chg}
+
+
+def load_legacy_overlay(root: str | Path) -> dict | None:
+    """读取冻结的旧项目派生记录, 仅在旧项目无法复算时使用。"""
+    p = Path(root) / LEGACY_OVERLAY_FILE
+    if not p.is_file():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def apply_legacy_overlay(records: list[dict], overlay: dict) -> list[dict]:
+    """把冻结记录按声明的锚点并入序列, 位置与从真实文件复算时完全一致。"""
+    frozen = {(r["experiment"], r["metric"])
+              for seg in overlay["segments"] for r in seg["records"]}
+    out = [r for r in records if (r["experiment"], r["metric"]) not in frozen]
+    for seg in overlay["segments"]:
+        anchor = (seg["after"][0], seg["after"][1])
+        idx = next((i for i, r in enumerate(out)
+                    if (r["experiment"], r["metric"]) == anchor), None)
+        if idx is None:
+            raise KeyError(f"legacy overlay anchor not found: {anchor}")
+        out[idx + 1:idx + 1] = seg["records"]
+    return out

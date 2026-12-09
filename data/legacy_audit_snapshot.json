@@ -1,0 +1,552 @@
+{
+  "provenance": {
+    "what": "旧项目 math-posttraining-project 派生的记录, 逐字节冻结",
+    "why": "原项目目录已不在 Desktop 同级位置; 磁盘上仅存一份缺 50 个文件、另有 7 个文件被改动的旧副本, 无法复算出同一组数字",
+    "source_snapshot": "reports/original_project_snapshot.sha256",
+    "source_snapshot_sha256": "6adf4671ec635e46f268bbd27e74b8ec6ccf6863a43587d0ec63f6552b0d2ec0",
+    "frozen_from": "reports/results.jsonl 中已通过三轮检查的运行结果",
+    "when_to_use": "仅当 resolve_legacy_root() 得到的目录未通过快照校验时使用; 校验通过时仍从真实文件复算, 不使用本文件",
+    "frozen_record_count": 39
+  },
+  "segments": [
+    {
+      "after": [
+        "data_audit",
+        "preference_abs_length_diff_length_reversed"
+      ],
+      "records": [
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_test_rows",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rows",
+          "value": 40
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_unique_questions",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "questions",
+          "value": 2
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_pseudo_replication",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "x",
+          "value": 20.0
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_claimed_wrong_pairs",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "pairs",
+          "value": 80
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_actually_wrong_pairs",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "pairs",
+          "value": 0
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_length_diff_all_positive",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "bool",
+          "value": 1
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "data_audit",
+          "metric": "legacy_exact_equals_symbolic_rate",
+          "n": 120,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rate",
+          "value": 1.0
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "old_reported_correct",
+          "n": 120,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "count",
+          "value": 65
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "strict_verifier_correct",
+          "n": 120,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "count",
+          "value": 33
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "strict_verifier_unverifiable",
+          "n": 120,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "count",
+          "value": 87
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "old_false_positives",
+          "n": 65,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "count",
+          "value": 32
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "old_false_positive_rate",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rate",
+          "value": 0.49230769230769234
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "ppl_sources_conflicting",
+          "n": null,
+          "note": "same SFT+DPO model reported with different PPL",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "distinct values",
+          "value": 3
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "ppl_spread",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "PPL",
+          "value": 42.08866473433057
+        }
+      ]
+    },
+    {
+      "after": [
+        "legacy_audit",
+        "old_prompt_mask_present"
+      ],
+      "records": [
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "old_ref_model_none",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "bool",
+          "value": 1
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "legacy_audit",
+          "metric": "old_substring_matcher",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "bool",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "after": [
+        "identifiability",
+        "max_abs_change_coupled_Q"
+      ],
+      "records": [
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "identifiability",
+          "metric": "margin_over_beta_cv",
+          "n": 4,
+          "note": "~0 means reported margin growth is pure beta scaling",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "CV",
+          "value": 0.001649087275049352
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "identifiability",
+          "metric": "beta_sweep_test_loss_range",
+          "n": 4,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "nats",
+          "value": 0.005016595125198364
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "identifiability",
+          "metric": "surface_auc_legacy",
+          "n": 240,
+          "note": "",
+          "seed": 20251109,
+          "source": "C:\\Users\\24399\\Desktop\\math-posttraining-project\\data\\preferences.jsonl",
+          "status": "measured",
+          "unit": "AUC",
+          "value": 1.0
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "legacy_n",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rows",
+          "value": 40
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "n_clusters",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "clusters",
+          "value": 2
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "icc",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rho",
+          "value": 0.7368421052631579
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "design_effect",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "deff",
+          "value": 15.0
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "effective_n",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rows",
+          "value": 2.6666666666666665
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "iid_ci_low",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "diff",
+          "value": 0.021205385432746998
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "iid_ci_high",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "diff",
+          "value": 0.228794614567253
+        },
+        {
+          "ci_high": 0.25,
+          "ci_low": 0.0,
+          "experiment": "cluster_inference",
+          "metric": "cluster_ci_low",
+          "n": 2,
+          "note": "",
+          "seed": 20251109,
+          "source": "",
+          "status": "measured",
+          "unit": "diff",
+          "value": 0.0
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "cluster_ci_high",
+          "n": 2,
+          "note": "",
+          "seed": 20251109,
+          "source": "",
+          "status": "measured",
+          "unit": "diff",
+          "value": 0.25
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "point_difference_sft_minus_base",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "diff",
+          "value": 0.125
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "mcnemar_p_base_sft",
+          "n": 40,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "p",
+          "value": 0.0625
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "holm_adjusted_min_p",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "p",
+          "value": 0.1875
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "clusters_needed_for_5pp",
+          "n": null,
+          "note": "80% power, two-sided alpha=0.05",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "clusters",
+          "value": 99
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "power_at_K2",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "power",
+          "value": 0.06852255087843451
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "power_at_K5",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "power",
+          "value": 0.09693544676040122
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "power_at_K10",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "power",
+          "value": 0.14547251240985148
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "power_at_K20",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "power",
+          "value": 0.24414120703414072
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "power_at_K50",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "power",
+          "value": 0.516005273976175
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "power_at_K100",
+          "n": null,
+          "note": "",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "power",
+          "value": 0.8074304194325572
+        }
+      ]
+    },
+    {
+      "after": [
+        "cluster_inference",
+        "new_effective_n_moderate"
+      ],
+      "records": [
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "experiment": "cluster_inference",
+          "metric": "new_effective_n_legacy_measured",
+          "n": 303,
+          "note": "design-level scenario, not a model result",
+          "seed": null,
+          "source": "",
+          "status": "measured",
+          "unit": "rows",
+          "value": 16.05857740585774
+        }
+      ]
+    }
+  ]
+}

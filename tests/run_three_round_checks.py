@@ -317,6 +317,25 @@ def round3() -> dict:
         if missing:
             failures.append(f"{name} missing measured records: {missing}")
 
+    # 14 旧项目派生记录的冻结快照: 来源可追溯、条数自洽、且每条都能在 results.jsonl 里反查到
+    checks["P14_legacy_overlay"] = False
+    ov_path = ROOT / "data" / "legacy_audit_snapshot.json"
+    if ov_path.exists():
+        import hashlib
+        ov = json.loads(ov_path.read_text(encoding="utf-8"))
+        prov = ov.get("provenance", {})
+        frozen = [r for seg in ov.get("segments", []) for r in seg["records"]]
+        snap_sha = hashlib.sha256(
+            (reports / "original_project_snapshot.sha256").read_bytes()).hexdigest()
+        checks["P14_legacy_overlay"] = (
+            prov.get("source_snapshot_sha256") == snap_sha
+            and len(frozen) == prov.get("frozen_record_count")
+            and len(frozen) > 0
+            and all(r["status"] == "measured" and r["value"] is not None for r in frozen)
+            and all((r["experiment"], r["metric"]) in idx for r in frozen))
+    if not checks["P14_legacy_overlay"]:
+        failures.append("P14_legacy_overlay not satisfied")
+
     # 原项目未被改动
     snap = reports / "original_project_snapshot.sha256"
     legacy = ROOT.parent / "math-posttraining-project"

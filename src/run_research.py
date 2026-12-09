@@ -33,7 +33,8 @@ DEFAULT_LEGACY = ROOT.parent / "math-posttraining-project"
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--legacy_root", default=str(DEFAULT_LEGACY))
+    ap.add_argument("--legacy_root", default=None,
+                    help="旧项目目录; 缺省按 环境变量 MATH_LEGACY_ROOT > 同级目录 解析")
     ap.add_argument("--data_dir", default="data")
     ap.add_argument("--bootstrap_B", type=int, default=10000)
     ap.add_argument("--bias_B", type=int, default=2000)
@@ -42,7 +43,20 @@ def main() -> int:
     if a.seed is None:
         a.seed = int(data_cfg["seed"])
     t0 = time.perf_counter()
-    legacy = Path(a.legacy_root)
+    legacy = results.resolve_legacy_root(ROOT, a.legacy_root)
+    legacy_state = results.legacy_snapshot_status(legacy, ROOT)
+    overlay = None
+    if legacy_state["ok"]:
+        legacy_src = legacy
+    else:
+        overlay = results.load_legacy_overlay(ROOT)
+        if overlay is None:
+            raise SystemExit(
+                "旧项目不可复算, 且缺少冻结记录 " + results.LEGACY_OVERLAY_FILE + ":\n"
+                + json.dumps(legacy_state, ensure_ascii=False)
+                + "\n请把原项目放回 " + str(DEFAULT_LEGACY)
+                + ", 或用 MATH_LEGACY_ROOT / --legacy_root 指向原始目录。")
+        legacy_src = ROOT / "_legacy_unavailable"
     data_dir = ROOT / a.data_dir
 
     print("[1/8] generate parametric dataset", flush=True)
@@ -89,21 +103,29 @@ def main() -> int:
                          abs(d["length_diff_mean"]), unit="chars", n=d["rows"])
 
     print("[3/8] audit legacy project", flush=True)
-    aud = legacy_audit.run(store, legacy)
+    if overlay is not None:
+        print("      legacy root not verifiable (" + legacy_state["reason"]
+              + f", missing={legacy_state['n_missing']}, changed={legacy_state['n_changed']})"
+              + " -> use frozen records from " + results.LEGACY_OVERLAY_FILE, flush=True)
+    aud = legacy_audit.run(store, legacy_src)
     print("      " + json.dumps({"unique_questions": aud["dataset"].get("n_unique_questions"),
                                 "false_positives": aud["generative"].get("old_false_positives")},
                                ensure_ascii=False), flush=True)
 
     print("[4/8] contribution 1: identifiability", flush=True)
-    ident = identifiability.run(store, groups, legacy, a.seed)
+    ident = identifiability.run(store, groups, legacy_src, a.seed)
     print("      " + json.dumps({k: round(v["cv_auc"], 4)
                                 for k, v in ident["groups"].items()}), flush=True)
 
     print("[5/8] contribution 2: cluster inference", flush=True)
-    cl = cluster_inference.run(store, legacy, rows, a.seed, B=a.bootstrap_B)
+    cl = cluster_inference.run(store, legacy_src, rows, a.seed, B=a.bootstrap_B)
     if cl["legacy"]:
         print(f"      effective_n={cl['legacy']['effective_n']:.2f}, "
               f"cluster_ci={cl['legacy']['cluster_ci']}", flush=True)
+    if overlay is not None:
+        store.records = results.apply_legacy_overlay(store.records, overlay)
+        print(f"      frozen legacy records merged: "
+              f"{overlay['provenance']['frozen_record_count']}", flush=True)
 
     print("[6/8] contribution 3: verifier bias correction", flush=True)
     vb = verifier_bias.run(store, rows, a.seed, B=a.bias_B)

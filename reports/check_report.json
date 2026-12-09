@@ -4,7 +4,7 @@
     "n_files_compiled": 34,
     "tests_run": 44,
     "failures": [],
-    "unittest_log": "----------------------------------------------------------------------\nRan 44 tests in 3.589s\n\nOK\n"
+    "unittest_log": "----------------------------------------------------------------------\nRan 44 tests in 2.753s\n\nOK\n"
   },
   "round2": {
     "ok": true,
@@ -40,6 +40,7 @@
       "C2_cluster_inference": true,
       "C3_verifier_bias": true,
       "A1_algorithm_lab": true,
+      "P14_legacy_overlay": true,
       "original_project_untouched": "snapshot unavailable"
     },
     "failures": []
